@@ -28,7 +28,6 @@ class SentimentModel:
         options = ort.SessionOptions()
         options.intra_op_num_threads = threads  # 0 = let ONNX Runtime decide
         self.tokenizer = Tokenizer.from_file(str(folder / "tokenizer.json"))
-        self.tokenizer.no_padding()
         self.tokenizer.enable_truncation(MAX_TOKENS)
         self.session = ort.InferenceSession(str(folder / "model_quantized.onnx"), options,
                                             providers=["CPUExecutionProvider"])
