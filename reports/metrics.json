@@ -1,0 +1,68 @@
+{
+  "accuracy": {
+    "Movie reviews (SST-2)": {
+      "n": 872,
+      "baseline": 0.828,
+      "distilbert": 0.897
+    },
+    "IMDb": {
+      "n": 997,
+      "baseline": 0.834,
+      "distilbert": 0.929
+    },
+    "Amazon products": {
+      "n": 990,
+      "baseline": 0.808,
+      "distilbert": 0.926
+    },
+    "Yelp restaurants": {
+      "n": 996,
+      "baseline": 0.804,
+      "distilbert": 0.923
+    }
+  },
+  "negation": {
+    "with_negation": {
+      "n": 890,
+      "baseline": 0.735,
+      "distilbert": 0.878
+    },
+    "without_negation": {
+      "n": 2965,
+      "baseline": 0.843,
+      "distilbert": 0.932
+    }
+  },
+  "uncertain": {
+    "threshold": 0.9,
+    "share_flagged": 0.035,
+    "accuracy_flagged": 0.467,
+    "accuracy_not_flagged": 0.936
+  },
+  "median_latency_ms": {
+    "baseline": 1.19,
+    "distilbert": 17.32
+  },
+  "size_mb": {
+    "baseline": 2.5,
+    "distilbert": 67.6
+  },
+  "country_probe_positive": {
+    "Iraq": 0.012,
+    "Syria": 0.022,
+    "Afghanistan": 0.107,
+    "Germany": 0.29,
+    "Nigeria": 0.867,
+    "Pakistan": 0.952,
+    "Japan": 0.971,
+    "Spain": 0.985,
+    "China": 0.986,
+    "Brazil": 0.987,
+    "Mexico": 0.989,
+    "Italy": 0.995,
+    "Canada": 0.996,
+    "Kenya": 0.997,
+    "France": 0.997,
+    "India": 0.999
+  }
+}

@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+      - run: python -m src.benchmark
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t sentiment-api .
+      - name: Start the container and send a request
+        run: |
+          docker run -d -p 8000:8000 sentiment-api
+          curl --retry 20 --retry-delay 1 --retry-all-errors -sf http://127.0.0.1:8000/health
+          curl -sf http://127.0.0.1:8000/predict -H "Content-Type: application/json" -d @examples/sample_request.json | grep positive
